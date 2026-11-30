@@ -5,4 +5,3 @@ npm-*
 
 # Temporary Ignore
 /src/lib/replacerRoots.js
-/src/lib/store.js

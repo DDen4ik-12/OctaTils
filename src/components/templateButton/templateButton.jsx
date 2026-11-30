@@ -1,6 +1,8 @@
 import { useState } from "preact/hooks";
-import { saveTemplates, varTypes, templates } from "../../templates.js";
+import { varTypes } from "../../commitConfigs.js";
 import Button from "../button/button.jsx";
+import { useStoreDispatch } from "../../lib/store.js";
+import { removeTemplate, updateTemplates } from "../../reducers/commitConfigs.js";
 
 import * as styles from "./templateButton.css";
 
@@ -8,9 +10,11 @@ function TemplateButton({
     template,
     commitInput,
     setCommit,
-    setThisTemplates,
+    useTemplate,
     optInfo,
+    used,
 }) {
+    const dispatch = useStoreDispatch();
     const [state, setState] = useState(Object.keys(varTypes).reduce((newState, type) => {
         if (template.hasVarOfType(type)) varTypes[type].onUsingState?.(template, newState);
         return newState;
@@ -20,15 +24,13 @@ function TemplateButton({
         Object.keys(varTypes).forEach((type) => {
             if (template.hasVarOfType(type)) varTypes[type].handleClick?.(template, setState);
         });
-        setCommit(template.filledMsg(optInfo));
         commitInput.focus();
-        saveTemplates();
+        dispatch(updateTemplates());
+        useTemplate(template);
     };
     const handleRemoveTemplate = (event) => {
         event.stopPropagation();
-        templates.splice(templates.indexOf(template), 1);
-        saveTemplates();
-        setThisTemplates([...templates]);
+        dispatch(removeTemplate(template));
     };
 
     const removeSubbutton = (
@@ -45,8 +47,12 @@ function TemplateButton({
     }, []);
 
     return (
-        <Button onClick={handleClick}>
-            {template.nameWithEmoji}
+        <Button
+            title={template.desc}
+            onClick={handleClick}
+            outlined={used}
+        >
+            {template.name}
             {subbuttonsInfo.map((subbutton) => (
                 <span
                     className={styles.subbutton}

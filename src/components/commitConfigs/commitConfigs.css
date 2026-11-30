@@ -1,0 +1,63 @@
+.commitConfigs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--base-size-4, .25rem);
+    background-color: var(--bgColor-muted);
+    border: var(--borderWidth-thin, .0625rem) solid var(--borderColor-default);
+    border-radius: var(--borderRadius-medium);
+    margin-bottom: var(--base-size-4, .25rem);
+    padding: var(--base-size-8);
+}
+
+.buttonsGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--stack-gap-condensed);
+    background-color: var(--controlTrack-bgColor-rest, #e6eaef);
+    border: var(--borderWidth-thin, .0625rem) solid var(--borderColor-default);
+    border-radius: var(--borderRadius-medium);
+    max-height: 130px;
+    padding: var(--base-size-8);
+    overflow-y: auto;
+}
+
+.subbutton {
+    display: inline-block;
+    color: var(--fgColor-default);
+    background-color: var(--bgColor-neutral-muted, var(--color-neutral-muted));
+    border: var(--borderWidth-thin) solid var(--counter-borderColor);
+    border-radius: 2em;
+    font-size: var(--text-body-size-small);
+    font-weight: var(--base-text-weight-medium);
+    line-height: calc(var(--base-size-20) - var(--borderWidth-thin) * 2);
+    text-align: center;
+    min-width: var(--base-size-20);
+    padding: 0 var(--base-size-6);
+    margin-left: 2px;
+}
+.subbutton:hover {
+    color: var(--fgColor-onEmphasis);
+    background-color: var(--bgColor-accent-emphasis);
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: flex-start;
+    color: var(--fgColor-default, #1f2328);
+    font-size: var(--text-body-size-medium, .875rem);
+    font-weight: var(--base-text-weight-semibold, 600);
+    width: 100%;
+}
+
+.commitMsgPreview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: flex-start;
+    color: var(--fgColor-default, #1f2328);
+    font-size: var(--font-size-small, .75rem);
+    word-break: break-word;
+    width: 100%;
+}

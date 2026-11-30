@@ -4,13 +4,13 @@ import { fileURLToPath } from "url";
 
 console.log(
     "Build will be stored in:",
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), "build"),
+    path.resolve(import.meta.dirname, "build"),
 );
 
 export default {
     entry: "./src/index.js",
     output: {
-        path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "build"),
+        path: path.resolve(import.meta.dirname, "build"),
         filename: "octatils.js",
     },
     module: {
@@ -46,7 +46,7 @@ export default {
         new UserscriptPlugin({
             headers: {
                 name: "OctaTils",
-                version: "1.5",
+                version: "1.6",
                 author: "Den4ik-12",
                 description: "Userscript for the GitHub website that add some utils",
                 match: "https://github.com/*",

@@ -6,22 +6,13 @@ import {
     REACT_ROOT_QUERY,
 } from "./vars.js";
 import * as fiberUtils from "./lib/fiberUtils.js";
-//import { Store, StoreProvider } from "./lib/store.js";
+import { Store, StoreProvider } from "./lib/store.js";
 import { addOrCreateSet } from "./lib/utils.js";
+import reducer, { initialState } from "./reducers/index.js";
 
-/*
-const store = new Store(
-    (state, action) => {
-        switch (action.type) {
-            case "url.set": return { ...state, url: action.url };
-            default: return state;
-        }
-    },
-    { url: location.href },
-);
-navigation.addEventListener("navigatesuccess", () =>
-    store.dispatch({ type: "url.set", url: location.href }));
-*/
+const store = new Store(reducer, initialState);
+/*navigation.addEventListener("navigatesuccess", () =>
+    store.dispatch({ type: "url.set", url: location.href }));*/
 
 const reactRoots = new Map();
 const renderList = [];
@@ -107,7 +98,9 @@ const injectorObsvrClbk = () => {
                     }
                 }
                 Preact.render(
-                    <Component {...{ parent: refParent, ...props }}/>,
+                    <StoreProvider value={store}>
+                        <Component {...{ parent: refParent, ...props }}/>
+                    </StoreProvider>,
                     root,
                 );
             }
@@ -118,7 +111,7 @@ const injectorObsvrClbk = () => {
 export {
     push2RenderList,
     injectorObsvrClbk,
-    //store,
+    store,
     reactRoots,
     renderList,
 };

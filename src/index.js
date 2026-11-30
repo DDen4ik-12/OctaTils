@@ -7,22 +7,18 @@ import {
 import {
     push2RenderList,
     injectorObsvrClbk,
-    //store,
+    store,
     reactRoots,
     renderList,
 } from "./injecting.jsx";
-import { renamingVisual, defaultCommitName } from "./templates.js";
+import { renamingVisual, defaultCommitName } from "./commitConfigs.js";
 import * as fiberUtils from "./lib/fiberUtils.js";
 import { HtmlNodeFinder, ReactNodeFinder } from "./lib/nodeFinders.js";
 import UserIdLabel from "./components/userIdLabel/userIdLabel.jsx";
 import DirectoryRowIcon from "./components/directoryRowIcon/directoryRowIcon.jsx";
-import TemplatesGroup from "./components/templatesGroup/templatesGroup.jsx";
+import CommitConfigs from "./components/commitConfigs/commitConfigs.jsx";
 
 /** @todo Move it to another file? */
-const saveDirContentConfig = () => GM_setValue(
-    "dirContent",
-    dirContentConfig,
-);
 const dirContentConfig = GM_getValue("dirContent", []);
 
 push2RenderList(
@@ -149,7 +145,7 @@ push2RenderList(
 );
 
 push2RenderList(
-    TemplatesGroup,
+    CommitConfigs,
     new ReactNodeFinder([
         { type: "component", name: "WebCommitDialog" },
         { type: "component", name: "Dialog" },
@@ -163,15 +159,8 @@ push2RenderList(
             new Set(["setMessage"]),
         ).memoizedProps;
 
-        /** @todo Fix the reset of the new commit name in the input */
-        const newCommitName = defaultCommitName(false, commitDialogNodeProps);
-        commitInput.value = newCommitName;
-        commitDialogNodeProps.setMessage(newCommitName);
-
-        if (commitDialogNodeProps.isDelete) return { isDelete: true };
         const pathArr = commitDialogNodeProps.fileName.split("/");
         return {
-            isDelete: false,
             isPullRequest: false,
             commitInput,
             setCommit: (newCommitName) => {
@@ -190,7 +179,7 @@ push2RenderList(
     },
 );
 push2RenderList(
-    TemplatesGroup,
+    CommitConfigs,
     new ReactNodeFinder([
         { type: "component", name: "MergeBox" },
         { type: "cssQuery", query: PR_MSG_INPUT_QUERY },
@@ -211,14 +200,7 @@ push2RenderList(
             new Set(["match"]),
         ).memoizedProps;
 
-        const newCommitName = defaultCommitName(true, mergeBoxNodeProps);
-        commitInputNodeProps.onChange({
-            currentTarget: { value: () => newCommitName },
-        });
-        commitInput.value = newCommitName;
-
         return {
-            isDelete: false,
             isPullRequest: true,
             commitInput,
             setCommit: (newCommitName) => {
@@ -238,7 +220,7 @@ push2RenderList(
 const injectorObsvr = new MutationObserver(injectorObsvrClbk);
 injectorObsvr.observe(document.documentElement, { childList: true, subtree: true });
 unsafeWindow.usOctatils = {
-    //store,
+    store,
     get reactRoots() {
         return reactRoots;
     },
